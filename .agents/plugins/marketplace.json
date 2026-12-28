@@ -1,0 +1,20 @@
+{
+  "name": "zzb-tools",
+  "interface": {
+    "displayName": "至尊宝AI插件"
+  },
+  "plugins": [
+    {
+      "name": "zzb-ai",
+      "source": {
+        "source": "local",
+        "path": "./plugins/zzb-ai"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
