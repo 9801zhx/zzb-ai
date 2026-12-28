@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "zzb": {
+      "command": "node",
+      "args": [
+        "${CODEBUDDY_PLUGIN_ROOT}/start.mjs"
+      ],
+      "env": {
+        "ZZB_CLIENT": "workbuddy"
+      }
+    }
+  }
+}
