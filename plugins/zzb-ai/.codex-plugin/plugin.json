@@ -1,0 +1,19 @@
+{
+  "name": "zzb-ai",
+  "version": "0.5.3",
+  "description": "至尊宝AI插件可采集 1688、淘宝、天猫、抖音、拼多多及抖店罗盘的商品、店铺、作品和榜单数据。",
+  "author": {
+    "name": "ZZB"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "至尊宝AI插件",
+    "shortDescription": "采集 1688、淘宝、天猫、抖音、拼多多及抖店罗盘的商品、店铺、作品和榜单数据。",
+    "developerName": "ZZB",
+    "category": "Productivity",
+    "composerIcon": "./assets/icon-128.png",
+    "logo": "./assets/icon-128.png",
+    "logoDark": "./assets/icon-128.png"
+  }
+}
