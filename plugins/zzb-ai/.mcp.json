@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "zzb": {
+      "command": "node",
+      "args": [
+        "./start.mjs"
+      ],
+      "env": {
+        "ZZB_CLIENT": "codex"
+      },
+      "cwd": ".",
+      "tool_timeout_sec": 330
+    }
+  }
+}
