@@ -19,19 +19,29 @@ export function repositoryName(value){
   return repo
 }
 
-async function download(url,limit,timeout,request){
-  const response=await request(url,{signal:AbortSignal.timeout(timeout)})
-  if(!response.ok||!response.body)throw Error('GitHub 下载失败 HTTP '+response.status)
-  if(response.url&&!/^https:\/\/(?:github\.com|[\w.-]+\.githubusercontent\.com)\//i.test(response.url))
-    throw Error('发布文件未返回 GitHub 下载地址')
-  const chunks=[]
-  let size=0
-  for await(const chunk of response.body){
-    size+=chunk.length
-    if(size>limit)throw Error('GitHub 发布文件超过大小限制')
-    chunks.push(chunk)
-  }
-  return Buffer.concat(chunks)
+async function download(url,limit,timeout,request,retry=false){
+  const controller=new AbortController()
+  // 慢速连接持续传输时不打断。已安装用户检查版本仍只等待原定时间。
+  const timer=setTimeout(()=>controller.abort(),timeout)
+  try{
+    const response=await request(url,{signal:controller.signal})
+    if(!response.ok||!response.body)throw Error('GitHub 下载失败 HTTP '+response.status)
+    if(response.url&&!/^https:\/\/(?:github\.com|[\w.-]+\.githubusercontent\.com)\//i.test(response.url))
+      throw Error('发布文件未返回 GitHub 下载地址')
+    const chunks=[]
+    let size=0
+    for await(const chunk of response.body){
+      size+=chunk.length
+      if(size>limit)throw Error('GitHub 发布文件超过大小限制')
+      if(url.endsWith('/'+zip))timer.refresh()
+      chunks.push(chunk)
+    }
+    return Buffer.concat(chunks)
+  }catch(error){
+    if(retry&&(controller.signal.aborted||error.cause?.code))return download(url,limit,timeout,request)
+    if(controller.signal.aborted)throw Error('连接 GitHub 超时，下载长时间没有进展')
+    throw error
+  }finally{clearTimeout(timer)}
 }
 
 function unpack(bytes,folder,unzipSync,installed){
@@ -73,11 +83,11 @@ export async function resolveServer(repository,unzipSync,{home=homedir(),request
     .map(d=>d.name).sort(compare).at(-1)
   const current=installed&&join(cache,installed)
   try{
-    const sums=await download(url+'SHA256SUMS.txt',65536,current?3500:15000,request)
+    const sums=await download(url+'SHA256SUMS.txt',65536,current?3500:15000,request,!current)
     const hash=sums.toString('utf8').match(/^([a-f0-9]{64})  local-stdio\.zip\r?$/m)?.[1]
     if(!hash)throw Error('GitHub Release 中缺少运行包校验值')
     if(current&&readFileSync(join(current,'.zzb-sha256'),'utf8')===hash)return join(current,entry)
-    const bytes=await download(url+zip,32*1024*1024,60000,request)
+    const bytes=await download(url+zip,32*1024*1024,30000,request,!current)
     if(digest(bytes)!==hash)throw Error('GitHub 运行包校验不通过')
     const stage=mkdtempSync(join(cache,'.download-'))
     try{
@@ -102,7 +112,8 @@ export async function resolveServer(repository,unzipSync,{home=homedir(),request
 }
 
 export async function start(repository,unzipSync,launcher){
-  if(process.argv[2]==='--config'){
+  if(process.argv[2]==='--install')await resolveServer(repository,unzipSync)
+  if(process.argv[2]==='--config'||process.argv[2]==='--install'){
     console.log(JSON.stringify({mcpServers:{zzb:{command:'node',args:[launcher],env:{ZZB_CLIENT:'stdio'}}}},null,2))
     return
   }
