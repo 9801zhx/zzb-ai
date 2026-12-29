@@ -1,8 +1,39 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "zzb-ai",
-  "version": "0.5.3",
+  "version": "0.5.12",
   "description": "至尊宝AI插件可采集 1688、淘宝、天猫、抖音、拼多多及抖店罗盘的商品、店铺、作品和榜单数据。",
   "author": {
     "name": "ZZB"
+  },
+  "extensions": {
+    "ai.workbuddy": {
+      "schemaVersion": "1.0.0",
+      "display": {
+        "displayName": {
+          "zh": "至尊宝AI插件",
+          "en": "ZZB AI Collector"
+        },
+        "description": {
+          "zh": "至尊宝AI插件可采集 1688、淘宝、天猫、抖音、拼多多及抖店罗盘的商品、店铺、作品和榜单数据。",
+          "en": "Collect product, store, video and ranking data from supported e-commerce sites."
+        }
+      },
+      "connectors": [
+        {
+          "id": "zzb-ai.zzb",
+          "name": "zzb",
+          "provider": "zzb-ai",
+          "displayName": {
+            "zh": "至尊宝采集服务",
+            "en": "ZZB Collector Service"
+          },
+          "description": {
+            "zh": "登录至尊宝账号后可免费采集 1688、淘宝、天猫、抖音、拼多多及抖店罗盘的商品、店铺、作品和榜单数据。",
+            "en": "Read data from authorized pages in your browser."
+          }
+        }
+      ]
+    }
   }
 }
