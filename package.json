@@ -1,6 +1,6 @@
 {
   "name": "@zzbtool/zzb-ai",
-  "version": "0.5.16",
+  "version": "0.5.17",
   "displayName": "至尊宝AI插件",
   "icon": "plugins/zzb-ai/assets/icon-128.png",
   "description": "至尊宝AI插件可采集 1688、淘宝、天猫、抖音、拼多多及抖店罗盘的商品、店铺、作品和榜单数据。",
