@@ -7,7 +7,9 @@ description: 至尊宝AI插件可采集 1688、淘宝、天猫、抖音、拼多
 
 直接调用本机 MCP 服务的 zzb_collect。宿主可能给工具加前缀，见[本版工具清单](references/tools.md)。对话中已有平台和目标时，无需用户预先打开页面或再给链接。
 
-采集前由官网确认至尊宝账号，登录或注册后免费使用。若返回 needsLogin，告诉用户在已打开的至尊宝官网自行处理协议和登录。visible 为 false 时用 zzb_open_page 打开返回的 loginUrl。用户确认登录后重试原调用，保留原目标和参数。不要反复打开登录页、替用户同意协议、询问凭据或引导购买。目标电商网站的登录和授权另行处理。
+首次采集需要登录或注册至尊宝账号，登录后免费使用。遇到 needsLogin，即使已弹窗，第一条回复也要展示完整可点击的 [https://tool.zzbtool.com/index.html?#/home/personalCenter](https://tool.zzbtool.com/index.html?#/home/personalCenter)。请用户在插件打开的官网窗口完成，保持客户端运行。不要引导用户在 AI 内置浏览器或另开的默认浏览器中登录，那里的登录不会自动同步。若窗口未显示，用 zzb_open_page 传原始 loginUrl 打开或切回官网。
+
+用户确认登录后直接带原参数重试采集。需要复核时用 zzb_status 传 refresh=true，unknown 不代表未登录，saved 只代表已保存。默认模式下同一系统用户的 AI 客户端可复用本机加密授权，temporary 表示仅当前窗口可用。不要替用户同意协议、扫码、询问凭据或引导购买。平台账号另行登录。仅本人明确要求退出至尊宝AI账号时才用 zzb_close 传 logout=true，普通关闭保留授权。
 
 ## 理解目标
 
